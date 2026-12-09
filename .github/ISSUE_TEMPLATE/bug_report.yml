@@ -1,0 +1,48 @@
+name: "🐞 Bug report / 回報問題"
+description: "The skill didn't trigger, crashed, or reported something wrong. skill 沒觸發、跑壞了或回報錯誤。"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove private URLs, credentials or screenshots you don't want to share.
+        貼上資訊前，請先拿掉不想公開的網址、帳密或截圖。
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? / 發生了什麼事？"
+    validations:
+      required: true
+  - type: textarea
+    id: prompt
+    attributes:
+      label: "What did you ask Claude? / 你對 Claude 說了什麼？"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect? / 本來預期怎樣？"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "Claude Code version / Claude Code 版本"
+      placeholder: "run: claude --version"
+  - type: dropdown
+    id: target
+    attributes:
+      label: "What were you testing? / 你在測什麼？"
+      options:
+        - Local dev server / 本機開發伺服器
+        - Single HTML file / 單一 HTML 檔
+        - Deployed website / 線上網站
+        - Other / 其他
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Error output / 錯誤訊息"
+      description: "Optional. 選填。"
+      render: shell

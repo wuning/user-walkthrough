@@ -1,0 +1,28 @@
+name: "💡 Feature request / 功能許願"
+description: "Something you wish the walkthrough could do. 想要這個 skill 多做什麼？"
+title: "[Wish] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! English or 中文 are both fine.
+        謝謝你花時間許願，用英文或中文寫都可以。
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What are you trying to do? / 你想做什麼？"
+      description: "Describe what you were testing and where the skill fell short. 例如：想測需要登入的後台。"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "What would you like it to do? / 希望它怎麼幫你？"
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: "How do you handle it today? / 現在怎麼解決？"
+      description: "Optional. 選填。"
