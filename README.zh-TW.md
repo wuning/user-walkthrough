@@ -57,7 +57,7 @@ npx playwright install chromium
 ## 其他小工具
 
 - [Aerie](https://github.com/wuning/aerie)：Eagle 素材庫的手機檢視器。
-- [Tidydrop](https://github.com/wuning/tidydrop)：檔案拖到 Mac 桌面的圖示上，AI 幫你改名或歸檔到對的資料夾。
+- [Homing](https://github.com/wuning/homing)：檔案拖到 Mac 桌面的圖示上，AI 幫你改名或歸檔到對的資料夾。
 
 ## 授權
 

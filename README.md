@@ -57,7 +57,7 @@ The idea comes from Cab (CabLate)'s article [叫 AI 寫測試之前，先叫它�
 ## More small tools
 
 - [Aerie](https://github.com/wuning/aerie): a mobile viewer and PWA for your Eagle library.
-- [Tidydrop](https://github.com/wuning/tidydrop): drag files onto a Mac droplet and AI renames them or files them into the right folder.
+- [Homing](https://github.com/wuning/homing): drop files on a Mac icon and AI renames them or files them into the right folder.
 
 ## License
 
