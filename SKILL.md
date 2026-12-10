@@ -18,7 +18,8 @@ Reply to the user in the language they use.
 3. **Local server gotcha.** `python3 -m http.server` does not send `charset=utf-8`, so a single-file HTML page with non-ASCII text in an inline script can render completely blank. Give the sub-agent this fix up front:
 
 ```js
-await page.route('**/*.html', async r => {
+await page.route('**/*', async r => {
+  if (r.request().resourceType() !== 'document') return r.continue();
   const res = await r.fetch();
   r.fulfill({ response: res, headers: { ...res.headers(), 'content-type': 'text/html; charset=utf-8' } });
 });
@@ -28,8 +29,8 @@ await page.route('**/*.html', async r => {
 
 ## Prerequisites
 
-- Node.js 18+
-- Playwright with Chromium: `npm i -D playwright && npx playwright install chromium` (or a global install the agents can `require`)
+- Node.js (a version supported by the current Playwright release)
+- The Playwright package and Chromium where the agents' scripts run: `npm i -D playwright && npx playwright install chromium`
 
 ## How many agents
 
@@ -48,6 +49,7 @@ await page.route('**/*.html', async r => {
 ## Expert prompt essentials
 
 - Give the spec, help pages and recent decisions or change lists. Source code may be consulted, but judge by what the screen actually does.
+- Before destructive checks (double-submit, deleting, changing roles), confirm with the user which test accounts and data are safe to change. Never run them against production data.
 - Check: permissions per role, state transitions, calculations (days, overdue, numbering), filters, edge cases (refresh, double-submit, very long input, empty states, modals covering buttons).
 - Keep "actually saw" and "spec says should" separate. Anything the spec doesn't cover goes under "needs the user's decision"; don't decide right or wrong yourself.
 - Report as a table: scenario, steps, actual, expected (with source), severity (high = a user or reviewer would see the error directly), evidence file. Then list up to 6 core flows worth turning into Playwright tests. 70 lines max.

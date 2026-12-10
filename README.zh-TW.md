@@ -23,10 +23,12 @@
 
 ## 安裝
 
-需要 [Claude Code](https://claude.com/claude-code)、Node.js 18 以上，和 Playwright 的 Chromium：
+需要 [Claude Code](https://claude.com/claude-code)、Node.js，以及在你要測的專案裡裝好 Playwright：
 
 ```bash
 git clone https://github.com/wuning/user-walkthrough ~/.claude/skills/user-walkthrough
+cd 你的專案
+npm i -D playwright
 npx playwright install chromium
 ```
 

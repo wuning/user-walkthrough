@@ -22,10 +22,12 @@ It never edits your code. It finds problems and writes a report.
 
 ## Install
 
-Requires [Claude Code](https://claude.com/claude-code), Node.js 18+ and Playwright's Chromium:
+Requires [Claude Code](https://claude.com/claude-code), Node.js, and Playwright in the project you want to test:
 
 ```bash
 git clone https://github.com/wuning/user-walkthrough ~/.claude/skills/user-walkthrough
+cd your-project
+npm i -D playwright
 npx playwright install chromium
 ```
 
